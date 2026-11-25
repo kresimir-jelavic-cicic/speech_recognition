@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Govor u tekst</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <h1>Govor u tekst</h1>
+
+        <p>
+            Pokrenite slušanje kako bi se govor prikazao kao tekst.
+        </p>
+
+        <div class="controls">
+            <button id="start-button" type="button">
+                Pokreni slušanje
+            </button>
+
+            <button id="stop-button" type="button" disabled>
+                Zaustavi
+            </button>
+        </div>
+
+        <p id="status" role="status">
+            Slušanje nije uključeno.
+        </p>
+
+        <section aria-labelledby="transcript-heading">
+            <h2 id="transcript-heading">Prepoznati tekst</h2>
+
+            <div id="transcript" class="transcript">
+                <p class="hint">Ovdje će se prikazati prepoznati govor.</p>
+            </div>
+        </section>
+
+        <p id="error" role="alert"></p>
+    </main>
+</body>
+</html>
