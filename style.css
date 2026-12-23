@@ -80,3 +80,12 @@ button:focus-visible {
 #error {
     color: #b91c1c;
 }
+
+#final-text {
+    color: #111827;
+}
+
+#interim-text {
+    color: #6b7280;
+    font-style: italic;
+}

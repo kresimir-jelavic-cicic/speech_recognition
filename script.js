@@ -4,7 +4,6 @@ const statusElement = document.getElementById("status");
 const transcriptElement = document.getElementById("transcript");
 const errorElement = document.getElementById("error");
 
-// Check whether the browser supports speech recognition.
 const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -21,15 +20,28 @@ if (!SpeechRecognition) {
     recognition.continuous = true;
     recognition.interimResults = true;
 
-    let previousTranscript = "";
-    let sessionTranscript = "";
+    let finalTranscript = "";
+
+    function renderTranscript(interimText = "") {
+        transcriptElement.textContent = "";
+
+        const finalSpan = document.createElement("span");
+        finalSpan.className = "final";
+        finalSpan.textContent = finalTranscript;
+
+        const interimSpan = document.createElement("span");
+        interimSpan.className = "interim";
+        interimSpan.textContent = interimText;
+
+        transcriptElement.append(finalSpan, interimSpan);
+    }
 
     startButton.addEventListener("click", () => {
         errorElement.textContent = "";
 
-        previousTranscript = sessionTranscript
-            ? `${sessionTranscript.trim()} `
-            : "";
+        if (!finalTranscript) {
+            transcriptElement.textContent = "";
+        }
 
         startButton.disabled = true;
         statusElement.textContent = "Pokretanje slušanja...";
@@ -52,14 +64,20 @@ if (!SpeechRecognition) {
     };
 
     recognition.onresult = (event) => {
-        let newTranscript = "";
+        let interimTranscript = "";
 
-        for (let i = 0; i < event.results.length; i++) {
-            newTranscript += event.results[i][0].transcript + " ";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            const result = event.results[i];
+            const text = result[0].transcript;
+
+            if (result.isFinal) {
+                finalTranscript += text.trim() + " ";
+            } else {
+                interimTranscript += text;
+            }
         }
 
-        sessionTranscript = previousTranscript + newTranscript;
-        transcriptElement.textContent = sessionTranscript.trim();
+        renderTranscript(interimTranscript);
     };
 
     stopButton.addEventListener("click", () => {
@@ -73,22 +91,16 @@ if (!SpeechRecognition) {
         const errorMessages = {
             "not-allowed":
                 "Pristup mikrofonu nije dopušten. Provjerite dopuštenja preglednika.",
-
             "audio-capture":
                 "Mikrofon nije dostupan. Provjerite je li spojen i dopušten.",
-
             "no-speech":
                 "Govor nije prepoznat. Ponovno pokrenite slušanje i pokušajte govoriti.",
-
             "network":
                 "Došlo je do mrežne pogreške. Provjerite internetsku vezu.",
-
             "language-not-supported":
                 "Odabrani servis ne podržava hrvatski jezik.",
-
             "service-not-allowed":
                 "Preglednik ili sustav ne dopušta korištenje servisa za prepoznavanje.",
-
             "aborted":
                 "Prepoznavanje govora je prekinuto."
         };
@@ -101,6 +113,8 @@ if (!SpeechRecognition) {
     };
 
     recognition.onend = () => {
+        renderTranscript();
+
         startButton.disabled = false;
         stopButton.disabled = true;
 

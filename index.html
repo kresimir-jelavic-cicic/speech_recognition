@@ -34,8 +34,10 @@
         <section aria-labelledby="transcript-heading">
             <h2 id="transcript-heading">Prepoznati tekst</h2>
 
-            <div id="transcript" class="transcript">
-                <p class="hint">Ovdje će se prikazati prepoznati govor.</p>
+            <div id="transcript" class="transcript" aria-live="polite">
+                <span id="final-text"></span>
+                <span id="interim-text"></span>
+                <p id="hint" class="hint">Ovdje će se prikazati prepoznati govor.</p>
             </div>
         </section>
 
