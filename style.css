@@ -68,7 +68,6 @@ button:focus-visible {
     border: 2px solid #6b7280;
     border-radius: 6px;
     font-size: 1.25rem;
-    white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 

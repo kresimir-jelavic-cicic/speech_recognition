@@ -3,6 +3,9 @@ const stopButton = document.getElementById("stop-button");
 const statusElement = document.getElementById("status");
 const transcriptElement = document.getElementById("transcript");
 const errorElement = document.getElementById("error");
+const finalTextElement = document.getElementById("final-text");
+const interimTextElement = document.getElementById("interim-text");
+const hintElement = document.getElementById("hint");
 
 const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -23,25 +26,14 @@ if (!SpeechRecognition) {
     let finalTranscript = "";
 
     function renderTranscript(interimText = "") {
-        transcriptElement.textContent = "";
+    finalTextElement.textContent = finalTranscript;
+    interimTextElement.textContent = interimText;
 
-        const finalSpan = document.createElement("span");
-        finalSpan.className = "final";
-        finalSpan.textContent = finalTranscript;
-
-        const interimSpan = document.createElement("span");
-        interimSpan.className = "interim";
-        interimSpan.textContent = interimText;
-
-        transcriptElement.append(finalSpan, interimSpan);
-    }
+    hintElement.hidden = finalTranscript !== "" || interimText !== "";
+}
 
     startButton.addEventListener("click", () => {
         errorElement.textContent = "";
-
-        if (!finalTranscript) {
-            transcriptElement.textContent = "";
-        }
 
         startButton.disabled = true;
         statusElement.textContent = "Pokretanje slušanja...";
